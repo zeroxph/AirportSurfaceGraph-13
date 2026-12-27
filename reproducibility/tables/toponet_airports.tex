@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering\small
+\caption{External neural baseline at all eight subsequent-evaluation airports. Both variants use the same accepted links; PGR changes their routing.}\label{tab:toponetairports}
+\begin{tabular}{llrrrrr}
+\toprule Airport & Variant & Precision & Recall & Typed F1 & Path & Links \\
+\midrule
+KBOS & TopoNet straight & 0.9034 & 0.9461 & 0.9243 & 0.8299 & 8 \\
+KBOS & TopoNet + PGR & 0.9032 & 0.9459 & 0.9240 & 0.8352 & 8 \\
+KBWI & TopoNet straight & 0.9017 & 0.7884 & 0.8412 & 0.5471 & 9 \\
+KBWI & TopoNet + PGR & 0.9015 & 0.7884 & 0.8411 & 0.5446 & 9 \\
+KCLT & TopoNet straight & 0.8672 & 0.7855 & 0.8243 & 0.7337 & 8 \\
+KCLT & TopoNet + PGR & 0.8670 & 0.7855 & 0.8242 & 0.7283 & 8 \\
+KDCA & TopoNet straight & 0.8329 & 0.8856 & 0.8585 & 0.7221 & 5 \\
+KDCA & TopoNet + PGR & 0.8342 & 0.8835 & 0.8581 & 0.7191 & 5 \\
+KDFW & TopoNet straight & 0.8998 & 0.9405 & 0.9197 & 0.8021 & 22 \\
+KDFW & TopoNet + PGR & 0.9010 & 0.9409 & 0.9205 & 0.8059 & 22 \\
+KHOU & TopoNet straight & 0.8521 & 0.7856 & 0.8175 & 0.5437 & 18 \\
+KHOU & TopoNet + PGR & 0.8549 & 0.7868 & 0.8194 & 0.5475 & 18 \\
+KMSP & TopoNet straight & 0.9397 & 0.9236 & 0.9316 & 0.8626 & 12 \\
+KMSP & TopoNet + PGR & 0.9403 & 0.9238 & 0.9320 & 0.8655 & 12 \\
+KTPA & TopoNet straight & 0.9406 & 0.9033 & 0.9216 & 0.8487 & 8 \\
+KTPA & TopoNet + PGR & 0.9422 & 0.9043 & 0.9229 & 0.8590 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,382 @@
+{
+  "author": "Codex",
+  "unit": "airport",
+  "seed": 20261119,
+  "draws": 100000,
+  "table_rows": {
+    "all_development": 25,
+    "all_subsequent": 40,
+    "extra_airport_results": 26,
+    "toponet_airports": 16,
+    "benchmark_extended": 9,
+    "development_means": 5,
+    "airport_final": 8,
+    "resource_scenes": 14,
+    "rgb_routing_ablation": 5
+  },
+  "means": {
+    "corridor": {
+      "precision": 0.8870955611508065,
+      "recall": 0.8749230566092406,
+      "f1": 0.8798903040142121,
+      "path": 0.7277932419418552,
+      "links": 193
+    },
+    "direct": {
+      "precision": 0.8945636714053163,
+      "recall": 0.8640354646026617,
+      "f1": 0.8780486953148341,
+      "path": 0.7090918321177957,
+      "links": 0
+    },
+    "directional_geometry": {
+      "precision": 0.873054591750076,
+      "recall": 0.8744259384403202,
+      "f1": 0.8725933167144068,
+      "path": 0.7295070188043036,
+      "links": 326
+    },
+    "geometry_countmatched": {
+      "precision": 0.887987576973147,
+      "recall": 0.8679307960418909,
+      "f1": 0.8768332029218072,
+      "path": 0.7217738818202828,
+      "links": 193
+    },
+    "morphological_closing": {
+      "precision": 0.913395309493265,
+      "recall": 0.8482870916386955,
+      "f1": 0.8788761618427295,
+      "path": 0.7235937094255951,
+      "links": null
+    },
+    "probability_geodesic": {
+      "precision": 0.8795480385891823,
+      "recall": 0.8760679832300489,
+      "f1": 0.8766799831160097,
+      "path": 0.7355981239219822,
+      "links": 325
+    },
+    "semantic_rgb": {
+      "precision": 0.8851977026773448,
+      "recall": 0.8692824293600326,
+      "f1": 0.876099923347873,
+      "path": 0.7193508650557685,
+      "links": 173
+    },
+    "toponet_pgr": {
+      "precision": 0.8930362782065407,
+      "recall": 0.869870461365255,
+      "f1": 0.8802902055435623,
+      "path": 0.7381266854543114,
+      "links": 90
+    },
+    "toponet_straight": {
+      "precision": 0.8921768703671045,
+      "recall": 0.8698183319418065,
+      "f1": 0.8798266910595761,
+      "path": 0.7362279744320794,
+      "links": 90
+    }
+  },
+  "ablation": {
+    "on_raw": {
+      "precision": 0.8870955611508065,
+      "recall": 0.8749230566092406,
+      "f1": 0.8798903040142121,
+      "path": 0.7277932419418552,
+      "links": 193
+    },
+    "off_raw": {
+      "precision": 0.8890821372646058,
+      "recall": 0.874321260764128,
+      "f1": 0.8805980894600527,
+      "path": 0.7319534419453247,
+      "links": 180
+    },
+    "on_matched": {
+      "precision": 0.8885738540735659,
+      "recall": 0.8725898843470811,
+      "f1": 0.8794636250254181,
+      "path": 0.7263850437828097,
+      "links": 180
+    },
+    "off_matched": {
+      "precision": 0.8890821372646058,
+      "recall": 0.874321260764128,
+      "f1": 0.8805980894600527,
+      "path": 0.7319534419453247,
+      "links": 180
+    }
+  },
+  "contrasts": {
+    "toponet_straight_minus_direct_f1": {
+      "mean": 0.001777995744741967,
+      "ci95": [
+        7.368931302251247e-05,
+        0.003689533363999506
+      ],
+      "positive": 6,
+      "negative": 2,
+      "ties": 0,
+      "exact_p": 0.2890625
+    },
+    "toponet_straight_minus_direct_path": {
+      "mean": 0.027136142314283636,
+      "ci95": [
+        0.012679239063843162,
+        0.047323706246756504
+      ],
+      "positive": 8,
+      "negative": 0,
+      "ties": 0,
+      "exact_p": 0.0078125
+    },
+    "toponet_straight_minus_corridor_f1": {
+      "mean": -6.361295463587491e-05,
+      "ci95": [
+        -0.003914288029049973,
+        0.003621947058304001
+      ],
+      "positive": 5,
+      "negative": 3,
+      "ties": 0,
+      "exact_p": 0.7265625
+    },
+    "toponet_straight_minus_corridor_path": {
+      "mean": 0.008434732490224153,
+      "ci95": [
+        0.0005450906034864533,
+        0.01677269493532818
+      ],
+      "positive": 7,
+      "negative": 1,
+      "ties": 0,
+      "exact_p": 0.0703125
+    },
+    "toponet_straight_minus_probability_geodesic_f1": {
+      "mean": 0.0031467079435663903,
+      "ci95": [
+        -0.0008099372856144593,
+        0.006181529720141632
+      ],
+      "positive": 7,
+      "negative": 1,
+      "ties": 0,
+      "exact_p": 0.0703125
+    },
+    "toponet_straight_minus_probability_geodesic_path": {
+      "mean": 0.0006298505100972018,
+      "ci95": [
+        -0.01028060439860043,
+        0.010302259165296618
+      ],
+      "positive": 6,
+      "negative": 2,
+      "ties": 0,
+      "exact_p": 0.2890625
+    },
+    "toponet_straight_minus_directional_geometry_f1": {
+      "mean": 0.007233374345169338,
+      "ci95": [
+        0.003059659917989792,
+        0.012610879265728847
+      ],
+      "positive": 7,
+      "negative": 1,
+      "ties": 0,
+      "exact_p": 0.0703125
+    },
+    "toponet_straight_minus_directional_geometry_path": {
+      "mean": 0.006720955627775721,
+      "ci95": [
+        -0.00572044688873706,
+        0.018645026500775694
+      ],
+      "positive": 7,
+      "negative": 1,
+      "ties": 0,
+      "exact_p": 0.0703125
+    },
+    "toponet_pgr_minus_direct_f1": {
+      "mean": 0.002241510228728122,
+      "ci95": [
+        0.00041429952829873107,
+        0.004446025282099225
+      ],
+      "positive": 7,
+      "negative": 1,
+      "ties": 0,
+      "exact_p": 0.0703125
+    },
+    "toponet_pgr_minus_direct_path": {
+      "mean": 0.029034853336515613,
+      "ci95": [
+        0.01194622600415464,
+        0.05111314476314647
+      ],
+      "positive": 8,
+      "negative": 0,
+      "ties": 0,
+      "exact_p": 0.0078125
+    },
+    "toponet_pgr_minus_corridor_f1": {
+      "mean": 0.00039990152935028,
+      "ci95": [
+        -0.003224872812858437,
+        0.003928487880057022
+      ],
+      "positive": 5,
+      "negative": 3,
+      "ties": 0,
+      "exact_p": 0.7265625
+    },
+    "toponet_pgr_minus_corridor_path": {
+      "mean": 0.01033344351245613,
+      "ci95": [
+        1.333795533049742e-05,
+        0.021857274050789563
+      ],
+      "positive": 5,
+      "negative": 3,
+      "ties": 0,
+      "exact_p": 0.7265625
+    },
+    "toponet_pgr_minus_probability_geodesic_f1": {
+      "mean": 0.003610222427552545,
+      "ci95": [
+        0.00015922593403007446,
+        0.006221999794493074
+      ],
+      "positive": 7,
+      "negative": 1,
+      "ties": 0,
+      "exact_p": 0.0703125
+    },
+    "toponet_pgr_minus_probability_geodesic_path": {
+      "mean": 0.0025285615323291794,
+      "ci95": [
+        -0.008429236976647492,
+        0.012680261204982515
+      ],
+      "positive": 5,
+      "negative": 3,
+      "ties": 0,
+      "exact_p": 0.7265625
+    },
+    "toponet_pgr_minus_directional_geometry_f1": {
+      "mean": 0.007696888829155493,
+      "ci95": [
+        0.003957484093555688,
+        0.012757392481407476
+      ],
+      "positive": 8,
+      "negative": 0,
+      "ties": 0,
+      "exact_p": 0.0078125
+    },
+    "toponet_pgr_minus_directional_geometry_path": {
+      "mean": 0.008619666650007698,
+      "ci95": [
+        -0.0036381799064782866,
+        0.02020114216846436
+      ],
+      "positive": 7,
+      "negative": 1,
+      "ties": 0,
+      "exact_p": 0.0703125
+    },
+    "corridor_minus_direct_f1": {
+      "mean": 0.0018416086993778419,
+      "ci95": [
+        -0.0030493390565945588,
+        0.0073700994262297925
+      ],
+      "positive": 4,
+      "negative": 4,
+      "ties": 0,
+      "exact_p": 1.0
+    },
+    "corridor_minus_direct_path": {
+      "mean": 0.018701409824059483,
+      "ci95": [
+        0.008526945506663759,
+        0.03415006203529567
+      ],
+      "positive": 8,
+      "negative": 0,
+      "ties": 0,
+      "exact_p": 0.0078125
+    },
+    "corridor_minus_geometry_countmatched_f1": {
+      "mean": 0.003057101092404757,
+      "ci95": [
+        -0.00019135431446749474,
+        0.006652009462469716
+      ],
+      "positive": 4,
+      "negative": 4,
+      "ties": 0,
+      "exact_p": 1.0
+    },
+    "corridor_minus_geometry_countmatched_path": {
+      "mean": 0.00601936012157242,
+      "ci95": [
+        -0.0016962853832374059,
+        0.013677166143029454
+      ],
+      "positive": 5,
+      "negative": 3,
+      "ties": 0,
+      "exact_p": 0.7265625
+    },
+    "decoupled_minus_full_raw_f1": {
+      "mean": 0.000707785445840603,
+      "ci95": [
+        -0.0007352368102604145,
+        0.001944863233247121
+      ],
+      "positive": 5,
+      "negative": 3,
+      "ties": 0,
+      "exact_p": 0.7265625
+    },
+    "decoupled_minus_full_raw_path": {
+      "mean": 0.004160200003469561,
+      "ci95": [
+        0.0011941969200823244,
+        0.007518559905284286
+      ],
+      "positive": 6,
+      "negative": 2,
+      "ties": 0,
+      "exact_p": 0.2890625
+    },
+    "decoupled_minus_full_matched_f1": {
+      "mean": 0.0011344644346345384,
+      "ci95": [
+        0.00013795003391018276,
+        0.0021814469342555515
+      ],
+      "positive": 5,
+      "negative": 2,
+      "ties": 1,
+      "exact_p": 0.453125
+    },
+    "decoupled_minus_full_matched_path": {
+      "mean": 0.005568398162515059,
+      "ci95": [
+        0.0023153743500602814,
+        0.009200008198337412
+      ],
+      "positive": 6,
+      "negative": 2,
+      "ties": 0,
+      "exact_p": 0.2890625
+    }
+  },
+  "empirical_frontier": [
+    "toponet_pgr",
+    "decoupled"
+  ]
+}

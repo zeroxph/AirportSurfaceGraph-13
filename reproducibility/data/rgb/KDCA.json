@@ -1,0 +1,67 @@
+{
+  "airport": "KDCA",
+  "budget": 3,
+  "archived_full_parity": true,
+  "raw_shared_candidates": 3,
+  "matched_shared_candidates": 2,
+  "on_raw": {
+    "links": 5,
+    "precision": {
+      "matched": 1450,
+      "total": 1738,
+      "fraction": 0.8342922899884925
+    },
+    "recall": {
+      "matched": 1287,
+      "total": 1442,
+      "fraction": 0.8925104022191401
+    },
+    "typed_f1": 0.8624199518174293,
+    "path": 0.7198843751783475
+  },
+  "off_raw": {
+    "links": 3,
+    "precision": {
+      "matched": 1441,
+      "total": 1718,
+      "fraction": 0.8387660069848661
+    },
+    "recall": {
+      "matched": 1285,
+      "total": 1442,
+      "fraction": 0.891123439667129
+    },
+    "typed_f1": 0.8641523892371392,
+    "path": 0.7275957510928139
+  },
+  "on_matched": {
+    "links": 3,
+    "precision": {
+      "matched": 1434,
+      "total": 1711,
+      "fraction": 0.8381063705435418
+    },
+    "recall": {
+      "matched": 1277,
+      "total": 1442,
+      "fraction": 0.8855755894590847
+    },
+    "typed_f1": 0.8611873423823269,
+    "path": 0.7189364494214568
+  },
+  "off_matched": {
+    "links": 3,
+    "precision": {
+      "matched": 1441,
+      "total": 1718,
+      "fraction": 0.8387660069848661
+    },
+    "recall": {
+      "matched": 1285,
+      "total": 1442,
+      "fraction": 0.891123439667129
+    },
+    "typed_f1": 0.8641523892371392,
+    "path": 0.7275957510928139
+  }
+}

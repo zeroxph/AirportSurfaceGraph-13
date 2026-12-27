@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Extended reconstruction benchmark at eight subsequent-evaluation airports, incorporating both zero-training policies and the development-trained external neural graph decoder baseline (\texttt{SAM-Road TopoNet}). Scores are airport-equal means; link counts are totals across all eight airfields. Closing modifies a raster and has no discrete bridge count.}\label{tab:benchmarkextended}
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Precision & Recall & Typed F1 & Path & Links \\
+\midrule
+\multicolumn{6}{l}{\emph{Zero-training conventional and corridor-recovery policies (no airport-level supervision)}} \\
+Direct conversion & 0.8946 & 0.8640 & 0.8780 & 0.7091 & 0 \\
+Morphological closing (12 m) & \textbf{0.9134} & 0.8483 & 0.8789 & 0.7236 & --- \\
+Directional geometry & 0.8731 & 0.8744 & 0.8726 & 0.7295 & 326 \\
+Probability geodesic routing (PGR) & 0.8795 & \textbf{0.8761} & 0.8767 & 0.7356 & 325 \\
+Straight evidence gate & 0.8852 & 0.8693 & 0.8761 & 0.7194 & 173 \\
+Count-matched geometry & 0.8880 & 0.8679 & 0.8768 & 0.7218 & 193 \\
+Corridor recovery (RGB-routed) & 0.8871 & 0.8749 & 0.8799 & 0.7278 & 193 \\
+\midrule
+\multicolumn{6}{l}{\emph{External neural graph decoder baseline (trained strictly on 5 development airports)}} \\
+SAM-Road TopoNet (straight) & 0.8922 & 0.8698 & 0.8798 & 0.7362 & 90 \\
+\textbf{SAM-Road TopoNet + PGR} & 0.8930 & 0.8699 & \textbf{0.8803} & \textbf{0.7381} & \textbf{90} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,67 @@
+{
+  "airport": "KBWI",
+  "budget": 16,
+  "archived_full_parity": true,
+  "raw_shared_candidates": 16,
+  "matched_shared_candidates": 14,
+  "on_raw": {
+    "links": 18,
+    "precision": {
+      "matched": 2666,
+      "total": 2963,
+      "fraction": 0.8997637529530881
+    },
+    "recall": {
+      "matched": 2530,
+      "total": 3180,
+      "fraction": 0.7955974842767296
+    },
+    "typed_f1": 0.8444805302527126,
+    "path": 0.5586141105609145
+  },
+  "off_raw": {
+    "links": 16,
+    "precision": {
+      "matched": 2653,
+      "total": 2957,
+      "fraction": 0.8971931011159959
+    },
+    "recall": {
+      "matched": 2517,
+      "total": 3180,
+      "fraction": 0.7915094339622641
+    },
+    "typed_f1": 0.8410442796975611,
+    "path": 0.5593019073718418
+  },
+  "on_matched": {
+    "links": 16,
+    "precision": {
+      "matched": 2627,
+      "total": 2924,
+      "fraction": 0.8984268125854993
+    },
+    "recall": {
+      "matched": 2508,
+      "total": 3180,
+      "fraction": 0.7886792452830189
+    },
+    "typed_f1": 0.8399834464315357,
+    "path": 0.5439695401929553
+  },
+  "off_matched": {
+    "links": 16,
+    "precision": {
+      "matched": 2653,
+      "total": 2957,
+      "fraction": 0.8971931011159959
+    },
+    "recall": {
+      "matched": 2517,
+      "total": 3180,
+      "fraction": 0.7915094339622641
+    },
+    "typed_f1": 0.8410442796975611,
+    "path": 0.5593019073718418
+  }
+}

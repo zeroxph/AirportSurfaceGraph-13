@@ -1,0 +1,67 @@
+{
+  "airport": "KCLT",
+  "budget": 2,
+  "archived_full_parity": true,
+  "raw_shared_candidates": 2,
+  "matched_shared_candidates": 2,
+  "on_raw": {
+    "links": 2,
+    "precision": {
+      "matched": 3928,
+      "total": 4531,
+      "fraction": 0.8669167954094019
+    },
+    "recall": {
+      "matched": 3859,
+      "total": 4913,
+      "fraction": 0.7854671280276817
+    },
+    "typed_f1": 0.8241845443676172,
+    "path": 0.7302789625439541
+  },
+  "off_raw": {
+    "links": 2,
+    "precision": {
+      "matched": 3927,
+      "total": 4530,
+      "fraction": 0.866887417218543
+    },
+    "recall": {
+      "matched": 3859,
+      "total": 4913,
+      "fraction": 0.7854671280276817
+    },
+    "typed_f1": 0.8241712674618727,
+    "path": 0.729423482570489
+  },
+  "on_matched": {
+    "links": 2,
+    "precision": {
+      "matched": 3928,
+      "total": 4531,
+      "fraction": 0.8669167954094019
+    },
+    "recall": {
+      "matched": 3859,
+      "total": 4913,
+      "fraction": 0.7854671280276817
+    },
+    "typed_f1": 0.8241845443676172,
+    "path": 0.7302789625439541
+  },
+  "off_matched": {
+    "links": 2,
+    "precision": {
+      "matched": 3927,
+      "total": 4530,
+      "fraction": 0.866887417218543
+    },
+    "recall": {
+      "matched": 3859,
+      "total": 4913,
+      "fraction": 0.7854671280276817
+    },
+    "typed_f1": 0.8241712674618727,
+    "path": 0.729423482570489
+  }
+}

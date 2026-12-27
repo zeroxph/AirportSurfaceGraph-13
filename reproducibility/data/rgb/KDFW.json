@@ -1,0 +1,67 @@
+{
+  "airport": "KDFW",
+  "budget": 26,
+  "archived_full_parity": true,
+  "raw_shared_candidates": 26,
+  "matched_shared_candidates": 25,
+  "on_raw": {
+    "links": 28,
+    "precision": {
+      "matched": 12263,
+      "total": 13693,
+      "fraction": 0.8955670780690864
+    },
+    "recall": {
+      "matched": 11759,
+      "total": 12461,
+      "fraction": 0.9436642324051039
+    },
+    "typed_f1": 0.9189867685271832,
+    "path": 0.7937363504692216
+  },
+  "off_raw": {
+    "links": 26,
+    "precision": {
+      "matched": 12222,
+      "total": 13639,
+      "fraction": 0.896106752694479
+    },
+    "recall": {
+      "matched": 11741,
+      "total": 12461,
+      "fraction": 0.9422197255436964
+    },
+    "typed_f1": 0.9185848853037657,
+    "path": 0.8071430361644545
+  },
+  "on_matched": {
+    "links": 26,
+    "precision": {
+      "matched": 12225,
+      "total": 13646,
+      "fraction": 0.8958669207093654
+    },
+    "recall": {
+      "matched": 11738,
+      "total": 12461,
+      "fraction": 0.9419789744001285
+    },
+    "typed_f1": 0.9183444655663392,
+    "path": 0.8030014954690579
+  },
+  "off_matched": {
+    "links": 26,
+    "precision": {
+      "matched": 12222,
+      "total": 13639,
+      "fraction": 0.896106752694479
+    },
+    "recall": {
+      "matched": 11741,
+      "total": 12461,
+      "fraction": 0.9422197255436964
+    },
+    "typed_f1": 0.9185848853037657,
+    "path": 0.8071430361644545
+  }
+}

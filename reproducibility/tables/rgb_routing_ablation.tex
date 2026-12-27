@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Diagnostic ablation isolating RGB appearance in routing cost versus acceptance gating across the eight evaluation airports. Matched-budget rows cap each airport at the smaller accepted link count under the frozen candidate order; 95\% confidence intervals use 100,000 paired airport bootstrap resamples.}\label{tab:rgb_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Corridor Variant & Budget & Links & Typed F1 & Path \\
+\midrule
+Full corridor (RGB routing + gate) & Original & 193 & 0.8799 & 0.7278 \\
+Semantic-routed + RGB gate & Original & 180 & \textbf{0.8806} & \textbf{0.7320} \\
+\midrule
+Full corridor (RGB routing + gate) & Matched & 180 & 0.8795 & 0.7264 \\
+Semantic-routed + RGB gate & Matched & 180 & \textbf{0.8806} & \textbf{0.7320} \\
+\midrule
+Paired $\Delta$ (Matched, w/o RGB routing $-$ Full) & --- & 0 & \textbf{+0.0011} {\scriptsize [0.0001, 0.0022]} & \textbf{+0.0056} {\scriptsize [0.0023, 0.0092]} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,67 @@
+{
+  "airport": "KMSP",
+  "budget": 60,
+  "archived_full_parity": true,
+  "raw_shared_candidates": 59,
+  "matched_shared_candidates": 56,
+  "on_raw": {
+    "links": 65,
+    "precision": {
+      "matched": 5067,
+      "total": 5480,
+      "fraction": 0.9246350364963504
+    },
+    "recall": {
+      "matched": 4918,
+      "total": 5303,
+      "fraction": 0.9273995851404865
+    },
+    "typed_f1": 0.9260152474851749,
+    "path": 0.852910385876044
+  },
+  "off_raw": {
+    "links": 60,
+    "precision": {
+      "matched": 5053,
+      "total": 5427,
+      "fraction": 0.9310853141698913
+    },
+    "recall": {
+      "matched": 4918,
+      "total": 5303,
+      "fraction": 0.9273995851404865
+    },
+    "typed_f1": 0.929238794904353,
+    "path": 0.8595378021244705
+  },
+  "on_matched": {
+    "links": 60,
+    "precision": {
+      "matched": 5025,
+      "total": 5418,
+      "fraction": 0.9274640088593576
+    },
+    "recall": {
+      "matched": 4900,
+      "total": 5303,
+      "fraction": 0.9240052800301716
+    },
+    "typed_f1": 0.9257314138199886,
+    "path": 0.8501943249751672
+  },
+  "off_matched": {
+    "links": 60,
+    "precision": {
+      "matched": 5053,
+      "total": 5427,
+      "fraction": 0.9310853141698913
+    },
+    "recall": {
+      "matched": 4918,
+      "total": 5303,
+      "fraction": 0.9273995851404865
+    },
+    "typed_f1": 0.929238794904353,
+    "path": 0.8595378021244705
+  }
+}

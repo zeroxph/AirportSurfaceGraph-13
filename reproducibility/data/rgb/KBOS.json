@@ -1,0 +1,67 @@
+{
+  "airport": "KBOS",
+  "budget": 48,
+  "archived_full_parity": true,
+  "raw_shared_candidates": 48,
+  "matched_shared_candidates": 47,
+  "on_raw": {
+    "links": 49,
+    "precision": {
+      "matched": 3674,
+      "total": 4150,
+      "fraction": 0.8853012048192771
+    },
+    "recall": {
+      "matched": 3346,
+      "total": 3528,
+      "fraction": 0.9484126984126984
+    },
+    "typed_f1": 0.9157708878040234,
+    "path": 0.8258004626822314
+  },
+  "off_raw": {
+    "links": 48,
+    "precision": {
+      "matched": 3656,
+      "total": 4125,
+      "fraction": 0.8863030303030303
+    },
+    "recall": {
+      "matched": 3344,
+      "total": 3528,
+      "fraction": 0.9478458049886621
+    },
+    "typed_f1": 0.9160419187986618,
+    "path": 0.8289305393880195
+  },
+  "on_matched": {
+    "links": 48,
+    "precision": {
+      "matched": 3660,
+      "total": 4124,
+      "fraction": 0.8874878758486906
+    },
+    "recall": {
+      "matched": 3346,
+      "total": 3528,
+      "fraction": 0.9484126984126984
+    },
+    "typed_f1": 0.9169393843463896,
+    "path": 0.8244674369901586
+  },
+  "off_matched": {
+    "links": 48,
+    "precision": {
+      "matched": 3656,
+      "total": 4125,
+      "fraction": 0.8863030303030303
+    },
+    "recall": {
+      "matched": 3344,
+      "total": 3528,
+      "fraction": 0.9478458049886621
+    },
+    "typed_f1": 0.9160419187986618,
+    "path": 0.8289305393880195
+  }
+}

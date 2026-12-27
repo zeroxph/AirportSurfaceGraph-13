@@ -1,0 +1,171 @@
+{
+  "method": "SAM-Road TopoNet (verbatim 3-layer 4-head width-128 Transformer, shared frozen SegFormer-B2 features)",
+  "train_airports": [
+    "KLAS",
+    "KEWR",
+    "KPHL",
+    "KIWA",
+    "KDEN"
+  ],
+  "eval_airports": [
+    "KBOS",
+    "KBWI",
+    "KCLT",
+    "KDCA",
+    "KDFW",
+    "KHOU",
+    "KMSP",
+    "KTPA"
+  ],
+  "epochs": 150,
+  "seed": 0,
+  "threshold": 0.5,
+  "train_seconds": 9.783349368000017,
+  "total_seconds": 192.89609813600055,
+  "aggregate_eval8": {
+    "toponet_straight": {
+      "precision": 0.8921768703671045,
+      "recall": 0.8698183319418065,
+      "f1": 0.8798266910595761,
+      "path": 0.7362279744320794,
+      "total_links": 90
+    },
+    "toponet_pgr": {
+      "precision": 0.8930362782065407,
+      "recall": 0.869870461365255,
+      "f1": 0.8802902055435623,
+      "path": 0.7381266854543114,
+      "total_links": 90
+    }
+  },
+  "per_airport": {
+    "KBOS": {
+      "toponet_straight": {
+        "precision": 0.903420523138833,
+        "recall": 0.9461451247165533,
+        "f1": 0.9242893589938879,
+        "path": 0.8298642508718771,
+        "links": 8
+      },
+      "toponet_pgr": {
+        "precision": 0.9031933618305256,
+        "recall": 0.9458616780045351,
+        "f1": 0.9240352183997541,
+        "path": 0.8351948228387596,
+        "links": 8
+      }
+    },
+    "KBWI": {
+      "toponet_straight": {
+        "precision": 0.9016506189821183,
+        "recall": 0.7883647798742138,
+        "f1": 0.8412107868819647,
+        "path": 0.5470697001593834,
+        "links": 9
+      },
+      "toponet_pgr": {
+        "precision": 0.9015099519560741,
+        "recall": 0.7883647798742138,
+        "f1": 0.8411495614926326,
+        "path": 0.5446343517418472,
+        "links": 9
+      }
+    },
+    "KCLT": {
+      "toponet_straight": {
+        "precision": 0.8671961173615707,
+        "recall": 0.7854671280276817,
+        "f1": 0.8243107549479226,
+        "path": 0.7337053548125837,
+        "links": 8
+      },
+      "toponet_pgr": {
+        "precision": 0.8670494699646644,
+        "recall": 0.7854671280276817,
+        "f1": 0.8242444981895702,
+        "path": 0.7282789602309692,
+        "links": 8
+      }
+    },
+    "KDCA": {
+      "toponet_straight": {
+        "precision": 0.8329439252336449,
+        "recall": 0.8855755894590847,
+        "f1": 0.8584538042991472,
+        "path": 0.722079513070311,
+        "links": 5
+      },
+      "toponet_pgr": {
+        "precision": 0.8342059336823735,
+        "recall": 0.883495145631068,
+        "f1": 0.858143365852215,
+        "path": 0.7190846516229003,
+        "links": 5
+      }
+    },
+    "KDFW": {
+      "toponet_straight": {
+        "precision": 0.8998080330773774,
+        "recall": 0.9405344675387208,
+        "f1": 0.9197206161289823,
+        "path": 0.8021417469939791,
+        "links": 22
+      },
+      "toponet_pgr": {
+        "precision": 0.9009981515711645,
+        "recall": 0.9408554690634781,
+        "f1": 0.920495558414378,
+        "path": 0.8058537101616271,
+        "links": 22
+      }
+    },
+    "KHOU": {
+      "toponet_straight": {
+        "precision": 0.8521156263091747,
+        "recall": 0.7855711422845691,
+        "f1": 0.8174914260228539,
+        "path": 0.5436750127634564,
+        "links": 18
+      },
+      "toponet_pgr": {
+        "precision": 0.8548657718120806,
+        "recall": 0.7867735470941883,
+        "f1": 0.8194074883953283,
+        "path": 0.5475061874625653,
+        "links": 18
+      }
+    },
+    "KMSP": {
+      "toponet_straight": {
+        "precision": 0.9396567980388459,
+        "recall": 0.9236281350179144,
+        "f1": 0.9315735242979997,
+        "path": 0.8626286780104755,
+        "links": 12
+      },
+      "toponet_pgr": {
+        "precision": 0.9402788244159759,
+        "recall": 0.923816707524043,
+        "f1": 0.93197507621567,
+        "path": 0.8654648942468437,
+        "links": 12
+      }
+    },
+    "KTPA": {
+      "toponet_straight": {
+        "precision": 0.9406233207952713,
+        "recall": 0.9032602886157135,
+        "f1": 0.9215632569038509,
+        "path": 0.8486595387745686,
+        "links": 8
+      },
+      "toponet_pgr": {
+        "precision": 0.9421887604194676,
+        "recall": 0.9043292357028327,
+        "f1": 0.92287087738895,
+        "path": 0.8589959053289784,
+        "links": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "airport": "KHOU",
+  "budget": 22,
+  "archived_full_parity": true,
+  "raw_shared_candidates": 19,
+  "matched_shared_candidates": 19,
+  "on_raw": {
+    "links": 22,
+    "precision": {
+      "matched": 2084,
+      "total": 2445,
+      "fraction": 0.8523517382413088
+    },
+    "recall": {
+      "matched": 2007,
+      "total": 2495,
+      "fraction": 0.8044088176352705
+    },
+    "typed_f1": 0.8276865978443003,
+    "path": 0.5224110379683624
+  },
+  "off_raw": {
+    "links": 22,
+    "precision": {
+      "matched": 2094,
+      "total": 2451,
+      "fraction": 0.8543451652386781
+    },
+    "recall": {
+      "matched": 2013,
+      "total": 2495,
+      "fraction": 0.806813627254509
+    },
+    "typed_f1": 0.8298993748322201,
+    "path": 0.5258834463385175
+  },
+  "on_matched": {
+    "links": 22,
+    "precision": {
+      "matched": 2084,
+      "total": 2445,
+      "fraction": 0.8523517382413088
+    },
+    "recall": {
+      "matched": 2007,
+      "total": 2495,
+      "fraction": 0.8044088176352705
+    },
+    "typed_f1": 0.8276865978443003,
+    "path": 0.5224110379683624
+  },
+  "off_matched": {
+    "links": 22,
+    "precision": {
+      "matched": 2094,
+      "total": 2451,
+      "fraction": 0.8543451652386781
+    },
+    "recall": {
+      "matched": 2013,
+      "total": 2495,
+      "fraction": 0.806813627254509
+    },
+    "typed_f1": 0.8298993748322201,
+    "path": 0.5258834463385175
+  }
+}

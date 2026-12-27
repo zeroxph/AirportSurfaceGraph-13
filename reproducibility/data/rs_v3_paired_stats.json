@@ -1,0 +1,257 @@
+{
+  "eval_airports": [
+    "KBOS",
+    "KBWI",
+    "KCLT",
+    "KDCA",
+    "KDFW",
+    "KHOU",
+    "KMSP",
+    "KTPA"
+  ],
+  "bootstrap_draws": 100000,
+  "seed": 20261119,
+  "means": {
+    "direct": {
+      "precision": 0.8945636714053163,
+      "recall": 0.8640354646026617,
+      "f1": 0.8780486953148341,
+      "path": 0.7090918321177957,
+      "total_links": 0
+    },
+    "morphological_closing": {
+      "precision": 0.913395309493265,
+      "recall": 0.8482870916386955,
+      "f1": 0.8788761618427295,
+      "path": 0.7235937094255951,
+      "total_links": null
+    },
+    "directional_geometry": {
+      "precision": 0.873054591750076,
+      "recall": 0.8744259384403202,
+      "f1": 0.8725933167144068,
+      "path": 0.7295070188043036,
+      "total_links": 326
+    },
+    "probability_geodesic": {
+      "precision": 0.8795480385891823,
+      "recall": 0.8760679832300489,
+      "f1": 0.8766799831160097,
+      "path": 0.7355981239219822,
+      "total_links": 325
+    },
+    "semantic_rgb": {
+      "precision": 0.8851977026773448,
+      "recall": 0.8692824293600326,
+      "f1": 0.876099923347873,
+      "path": 0.7193508650557685,
+      "total_links": 173
+    },
+    "geometry_countmatched": {
+      "precision": 0.887987576973147,
+      "recall": 0.8679307960418909,
+      "f1": 0.8768332029218072,
+      "path": 0.7217738818202828,
+      "total_links": 193
+    },
+    "corridor": {
+      "precision": 0.8870955611508065,
+      "recall": 0.8749230566092406,
+      "f1": 0.8798903040142121,
+      "path": 0.7277932419418552,
+      "total_links": 193
+    },
+    "toponet_straight": {
+      "precision": 0.8921768703671045,
+      "recall": 0.8698183319418065,
+      "f1": 0.8798266910595761,
+      "path": 0.7362279744320794,
+      "total_links": 90
+    },
+    "toponet_pgr": {
+      "precision": 0.8930362782065407,
+      "recall": 0.869870461365255,
+      "f1": 0.8802902055435623,
+      "path": 0.7381266854543114,
+      "total_links": 90
+    }
+  },
+  "contrasts": {
+    "toponet_straight_minus_direct": {
+      "f1_diff": 0.001777995744741967,
+      "f1_ci95": [
+        7.368931302251247e-05,
+        0.003689533363999506
+      ],
+      "f1_sign": {
+        "positive": 6,
+        "negative": 2,
+        "exact_p": 0.2890625
+      },
+      "path_diff": 0.027136142314283636,
+      "path_ci95": [
+        0.012679239063843162,
+        0.047323706246756504
+      ],
+      "path_sign": {
+        "positive": 8,
+        "negative": 0,
+        "exact_p": 0.0078125
+      }
+    },
+    "toponet_straight_minus_corridor": {
+      "f1_diff": -6.361295463587491e-05,
+      "f1_ci95": [
+        -0.003914288029049973,
+        0.003621947058304001
+      ],
+      "f1_sign": {
+        "positive": 5,
+        "negative": 3,
+        "exact_p": 0.7265625
+      },
+      "path_diff": 0.008434732490224153,
+      "path_ci95": [
+        0.0005450906034864533,
+        0.01677269493532818
+      ],
+      "path_sign": {
+        "positive": 7,
+        "negative": 1,
+        "exact_p": 0.0703125
+      }
+    },
+    "toponet_straight_minus_probability_geodesic": {
+      "f1_diff": 0.0031467079435663903,
+      "f1_ci95": [
+        -0.0008099372856144593,
+        0.006181529720141632
+      ],
+      "f1_sign": {
+        "positive": 7,
+        "negative": 1,
+        "exact_p": 0.0703125
+      },
+      "path_diff": 0.0006298505100972018,
+      "path_ci95": [
+        -0.01028060439860043,
+        0.010302259165296618
+      ],
+      "path_sign": {
+        "positive": 6,
+        "negative": 2,
+        "exact_p": 0.2890625
+      }
+    },
+    "toponet_straight_minus_directional_geometry": {
+      "f1_diff": 0.007233374345169338,
+      "f1_ci95": [
+        0.003059659917989792,
+        0.012610879265728847
+      ],
+      "f1_sign": {
+        "positive": 7,
+        "negative": 1,
+        "exact_p": 0.0703125
+      },
+      "path_diff": 0.006720955627775721,
+      "path_ci95": [
+        -0.00572044688873706,
+        0.018645026500775694
+      ],
+      "path_sign": {
+        "positive": 7,
+        "negative": 1,
+        "exact_p": 0.0703125
+      }
+    },
+    "toponet_pgr_minus_direct": {
+      "f1_diff": 0.002241510228728122,
+      "f1_ci95": [
+        0.00041429952829873107,
+        0.004446025282099225
+      ],
+      "f1_sign": {
+        "positive": 7,
+        "negative": 1,
+        "exact_p": 0.0703125
+      },
+      "path_diff": 0.029034853336515613,
+      "path_ci95": [
+        0.01194622600415464,
+        0.05111314476314647
+      ],
+      "path_sign": {
+        "positive": 8,
+        "negative": 0,
+        "exact_p": 0.0078125
+      }
+    },
+    "toponet_pgr_minus_corridor": {
+      "f1_diff": 0.00039990152935028,
+      "f1_ci95": [
+        -0.003224872812858437,
+        0.003928487880057022
+      ],
+      "f1_sign": {
+        "positive": 5,
+        "negative": 3,
+        "exact_p": 0.7265625
+      },
+      "path_diff": 0.01033344351245613,
+      "path_ci95": [
+        1.333795533049742e-05,
+        0.021857274050789563
+      ],
+      "path_sign": {
+        "positive": 5,
+        "negative": 3,
+        "exact_p": 0.7265625
+      }
+    },
+    "toponet_pgr_minus_probability_geodesic": {
+      "f1_diff": 0.003610222427552545,
+      "f1_ci95": [
+        0.00015922593403007446,
+        0.006221999794493074
+      ],
+      "f1_sign": {
+        "positive": 7,
+        "negative": 1,
+        "exact_p": 0.0703125
+      },
+      "path_diff": 0.0025285615323291794,
+      "path_ci95": [
+        -0.008429236976647492,
+        0.012680261204982515
+      ],
+      "path_sign": {
+        "positive": 5,
+        "negative": 3,
+        "exact_p": 0.7265625
+      }
+    },
+    "toponet_pgr_minus_directional_geometry": {
+      "f1_diff": 0.007696888829155493,
+      "f1_ci95": [
+        0.003957484093555688,
+        0.012757392481407476
+      ],
+      "f1_sign": {
+        "positive": 8,
+        "negative": 0,
+        "exact_p": 0.0078125
+      },
+      "path_diff": 0.008619666650007698,
+      "path_ci95": [
+        -0.0036381799064782866,
+        0.02020114216846436
+      ],
+      "path_sign": {
+        "positive": 7,
+        "negative": 1,
+        "exact_p": 0.0703125
+      }
+    }
+  }
+}

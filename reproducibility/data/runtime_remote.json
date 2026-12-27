@@ -1,0 +1,16 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "networkx": "3.6.1",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.9.0",
+    "Pillow": "12.2.0",
+    "torch": "2.5.1+cu121",
+    "matplotlib": "3.11.0",
+    "PyMuPDF": null
+  },
+  "capture": "metadata only; no model import, installation or GPU initialization"
+}
