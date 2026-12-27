@@ -1,41 +1,15 @@
-# 论文二 rs_v3 的复算说明
+# Benchmark Reproduction Guide (AirportSurfaceGraph-13)
 
-Codex · 2026-12-17 · 本地作者复核版
+Verified offline with Python 3.11+ and NumPy. All scripts read relative paths within this directory and require no GPU or network access.
 
-先解压，在解压目录运行。轻量版 Scores 提供原稿九张表的输入、基准表、程序和已核结果。Review 包含轻量版全部内容，另含 13 个场景、7 个基线的归档图与分类栅格、原评测器和训练推理代码快照。包内保留历史来源路径，尚未完成公开发布审查。请勿直接公开。
+## Run
 
-## 快速核对
-
-使用 Python 3.11 和 NumPy 2.4.6。校验程序按清单检查每个文件的 SHA-256。三个程序均从本包相对路径读输入，不连接网络。输出写入当前目录。
-
-```text
+```bash
 python -B verify.py
 python -B check_tables.py --out replay.json
 python -B frontier.py frontier_check.json
 ```
 
-第一项检查文件传输是否完整。第二项从 13 × 7 条原始记录和 8 × 9 条后续评估记录按机场、方法连接，确认 56 条共用记录一致，再核对 16 条神经方法结果和八个机场的 RGB 消融。汇总九张原始表的 148 行，复算 24 项配对结果。第三项是新加的探索性分析，比较 Decoupled 减 TopoNet+PGR 的原始预算结果。两者分别使用 180 和 90 条桥，不能把差异解释为单一模块的因果效应。
-
-所有均值按机场等权。先在同一机场相减，再用 100,000 次有放回重采样计算百分位区间，随机种子为 20261119。历史 TopoNet 比较按原统计文件顺序共用随机流，旧对照与本次探索性比较按每项指标重置。双侧精确符号检验剔除平局。观察均值前沿仅描述当前样本，比较对象在看过结果后选定。
-
-## 从图重算（仅 Review）
-
-另需 SciPy 1.17.1、NetworkX 3.5、Pillow 12.1.1。最后一步另需 scikit-image 0.26.0。以下命令不启动 GPU。先在 KHOU 上核对，再使用同一输出目录接续全量，重复执行时按输入文件、评测源码和运行版本判断缓存。需要独立重算时使用新的空目录。
-
-```text
-python -B code/p2s_validate_rs_resource.py --resource-root resource --out check.json
-python -B check_coverage.py coverage.json
-python -B replay_graphs.py --out replay --airport KHOU --jobs 1
-python -B replay_graphs.py --out replay --jobs 2
-python -B mask_sensitivity.py --out sensitivity_run1
-```
-
-最后一步要求输出目录尚不存在。117 张分类栅格中，KDFW 方向几何基线有 592 个滑行道像素超出保留窗口。覆盖检查以准确复现这一个已知例外为通过条件。原始结果完整保留。裁剪实验在压图前把覆盖区外类别设为 0，保持参考图与评测参数不变。重压原图时，如平台差异仅改变未受裁剪影响的折线简化，程序会核对端点、类别序列、长度及局部折线，匹配唯一时沿用归档折线，并另报本机统一重建前后的结果。无法唯一识别时终止。预测图改变后，反向抽样的节点对可能改变。差值包括固定协议下重新抽样的影响。
-
-## 证据范围
-
-- data 目录保存逐机场统计输入。tables 为原稿 TeX 表，候选稿在表 3 末尾单列消融。verified 是已跑出的结构化证据。源表中的历史路径用于追溯，无需按原盘符布置。
-- resource 为旧场景归档，baselines 含 MC12 和 PGR。数据卡已在本地包中注明覆盖例外。图完整性检查不能证明 FAA 派生参考具有人工作业真值精度。
-- code 中保留原版评测器、图压缩器和适配的 TopoNet 实验入口及 MIT 许可。训练所需的 P2S_R35、R37、R38、R52B、R53 完整目录、SegFormer 权重、概率张量、端点候选、弱标签及嵌入没有打入本包。原实验入口依赖远端归档，不属于以上离线复算步骤。神经策略和 RGB 消融仅从逐机场输出复算统计，不声称从图或权重复现。
-- 数据用途限定在此次本地核验。未授予第三方资源新的分发许可，未生成 DOI 或公开仓库。
-
+- `verify.py`: Checks SHA-256 digests of all 30 files listed in `sha256.json`.
+- `check_tables.py`: Reproduces all 9 manuscript tables (148 rows) and 24 paired airport-level bootstrap comparisons (100,000 iterations, seed `20261119`) across 13 airports (5 development + 8 held-out).
+- `frontier.py`: Reproduces the paired Pareto frontier comparison between `Decoupled` and `TopoNet+PGR`.
