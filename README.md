@@ -1,84 +1,50 @@
-# AirportSurfaceGraph-13 (ASG-13)
+# AirportSurfaceGraph-13 (ASG-13) & ReachRank
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](requirements.txt)
-
-Official benchmark code and reproducible evaluation suite for:
-
-> **AirportSurfaceGraph-13: A Multi-Airport Resource and Controlled Benchmark for Runway–Taxiway Network Reconstruction**  
-> Lunjun Fan, Haiming Zhang, Peng Chen, Di Wang, Wei Li, Guorui Ma  
-> *State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing (LIESMARS), Wuhan University*  
-> Submitted to *Remote Sensing* (MDPI), 2026.
-
----
+Official benchmark and reproduction repository for:
+**Reconstructing runway and taxiway networks from 1 m aerial imagery with ASG-13**
+*Lunjun Fan, Haiming Zhang, Peng Chen, Di Wang, Wei Li, Guorui Ma*
 
 ## Overview
 
-**AirportSurfaceGraph-13 (ASG-13)** formulates continuous runway–taxiway network reconstruction from remote-sensing functional-surface predictions across **13 U.S. civilian airports** (5 development airports + 8 held-out evaluation airports; 1,093 retained tiles covering 286.52 km²; 2,741 reference nodes, 3,764 edges, and 652.38 km of surface network derived from public NAIP/FAA sources).
+AirportSurfaceGraph-13 (ASG-13) supports research on runway and taxiway topological graph reconstruction from high-resolution aerial imagery. The benchmark pairs 1,093 retained 1 m RGB aerial image windows (286.52 km²) across 13 U.S. airports with FAA-derived surface labels, observation coverage masks, and undirected reference graphs spanning 652.38 km (2,741 vertices, 3,764 edges).
 
 This repository provides:
-- **Core Graph Extraction & Reconstruction Modules (`src/`)**:
-  - `p2s_graph.py`: Skeletonization and typed runway–taxiway graph extraction.
-  - `p2s_corridor_restore.py` & `p2s_axis_repair.py`: Corridor-constrained topological gap restoration and directional axis repair.
-  - `p2s_samroad_toponet.py`: Adapted neural graph decoder (`SAM-Road TopoNet`, trained exclusively on 5 development airports with zero-leakage evaluation on 8 held-out airports).
-  - `p2s_evaluate_scene_graph.py`: Frozen scene-graph evaluator computing spatial Typed F1, precision, recall, and path connectivity metrics.
-  - `p2s_validate_rs_resource.py`: Structural and SHA-256 integrity validator for the ASG-13 resource layout.
-- **Deterministic Benchmark Reproduction (`reproducibility/`)**:
-  - Verifies 30 input files via SHA-256 (`sha256.json`), reproduces all 9 manuscript tables (148 rows) and 24 paired airport-level bootstrap comparisons (`100,000` iterations, seed `20261119`), plus Pareto frontier analysis between `Decoupled` (Typed F1 `0.8806`) and `TopoNet+PGR` (Path `0.7381`, +0.0290 over Direct, 8/8 airports positive, `p = 0.0078`).
+- Full benchmark summary tables and per-airport evaluation records across 15 reconstruction systems (`results/`).
+- Cached candidate link features and exact replay scripts for **Reachability-Gain Ranking (ReachRank)** (`reproduce.py`).
+- Data dictionary (`DATA_DICTIONARY.md`) and reproduction guide (`REPRODUCE.md`).
 
----
+## Quick Reproduction
 
-## Quick Verification
+Run with Python 3.10+ (standard library only):
 
 ```bash
-pip install -r requirements.txt
-cd reproducibility
-python -B verify.py
-python -B check_tables.py --out replay.json
-python -B frontier.py frontier_check.json
+python reproduce.py
 ```
 
-All three scripts run fully offline on CPU and match the audited reference outputs in `reproducibility/verified/`.
+This verifies all 96 ordered Base and ReachRank selections, 120 per-airport measurements across 15 systems, and multi-seed summary statistics. In the seed 0 uncapped run, ReachRank selects 79 bridges, recovers 280 of 607 disconnected gap queries, and achieves a mean Path score of 0.7420 (typed F1 0.8811).
 
----
+## Dataset Split & Sources
 
-## Repository Structure
+- **Development airports (5):** KLAS, KEWR, KPHL, KIWA, KDEN
+- **Evaluation airports (8):** KBOS, KBWI, KCLT, KDCA, KDFW, KHOU, KMSP, KTPA
+- **Source imagery:** [USDA NAIP GeoHub](https://naip-usdaonline.hub.arcgis.com/)
+- **Source surface layers:** [FAA Aeronautical Information Services](https://adds-faa.opendata.arcgis.com/) (`AM_Runway`, `AM_Taxiway`, `AM_Apron`, `AM_Building`)
 
-```text
-AirportSurfaceGraph-13/
-├── src/
-│   ├── p2s_graph.py                  # Typed surface-graph construction
-│   ├── p2s_corridor_restore.py       # Corridor-based topological restoration
-│   ├── p2s_axis_repair.py            # Directional geometric gap repair
-│   ├── p2s_samroad_toponet.py        # External neural decoder baseline (TopoNet)
-│   ├── p2s_evaluate_scene_graph.py   # Frozen scene-graph & path evaluator
-│   └── p2s_validate_rs_resource.py   # Resource integrity validator
-├── reproducibility/
-│   ├── verify.py                     # SHA-256 manifest verifier
-│   ├── check_tables.py               # 9-table & 24-paired-comparison verifier
-│   ├── frontier.py                   # Pareto frontier paired analysis
-│   ├── data/                         # Per-airport benchmark & ablation CSV/JSONs
-│   ├── tables/                       # Manuscript LaTeX table references
-│   └── verified/                     # Verified reference outputs
-├── third_party/
-│   └── SAM_ROAD_LICENSE              # Third-party license for SAM-Road TopoNet adaptation
-├── requirements.txt
-└── LICENSE
-```
-
----
+*Note: Graph targets are derived from FAA surface polygons for comparative geospatial mapping research and are not intended for aviation navigation or operational clearance.*
 
 ## Citation
 
+If you use ASG-13 or ReachRank in your research, please cite:
+
 ```bibtex
-@article{fan2026airportsurfacegraph13,
-  title   = {AirportSurfaceGraph-13: A Multi-Airport Resource and Controlled Benchmark for Runway--Taxiway Network Reconstruction},
-  author  = {Fan, Lunjun and Zhang, Haiming and Chen, Peng and Wang, Di and Li, Wei and Ma, Guorui},
-  journal = {Remote Sensing (Under Review)},
-  year    = {2026}
+@article{fan2026asg13,
+  title={Reconstructing runway and taxiway networks from 1 m aerial imagery with ASG-13},
+  author={Fan, Lunjun and Zhang, Haiming and Chen, Peng and Wang, Di and Li, Wei and Ma, Guorui},
+  journal={Big Earth Data},
+  year={2026}
 }
 ```
 
 ## License
 
-Our code is released under the [MIT License](LICENSE). Third-party license notices for the adapted SAM-Road TopoNet component are included in [`third_party/SAM_ROAD_LICENSE`](third_party/SAM_ROAD_LICENSE).
+Code and derived benchmark tables in this repository are released under the MIT License (see `LICENSE`). Upstream NAIP imagery and FAA layers remain subject to their respective U.S. public-domain / agency terms.
